@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hasan Tariq - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* Dark Navy */
+            --accent-color: #3498db;   /* Professional Blue */
+            --text-color: #333;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* --- Print Button --- */
+        .print-btn-container {
+            position: absolute;
+            top: 40px;
+            right: 50px;
+        }
+
+        .btn-print {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-print:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* --- Header Section --- */
+        header {
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95rem;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-info i {
+            color: var(--accent-color);
+        }
+
+        /* --- Section Styles --- */
+        section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        /* --- Skills Grid --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #eef2f5;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border: 1px solid #ddd;
+        }
+
+        .skill-tag i {
+            margin-right: 5px;
+            color: var(--accent-color);
+        }
+
+        /* --- Experience Timeline --- */
+        .experience-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #222;
+        }
+
+        .company-date {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .job-desc ul {
+            list-style-position: inside;
+            padding-left: 10px;
+        }
+        
+        .job-desc li {
+            margin-bottom: 5px;
+        }
+
+        /* --- Certifications --- */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: #fafafa;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: gold;
+        }
+
+        .cert-info h3 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .cert-info span {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* --- Education (Subtle) --- */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* --- PRINT STYLES (Clean A4) --- */
+        @media print {
+            @page { margin: 1cm; }
+            body {
+                background-color: white;
+                padding: 0;
+                font-size: 11pt; 
+                color: black;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .print-btn-container {
+                display: none; 
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            header {
+                border-bottom: 2px solid #333;
+                padding-bottom: 15px;
+                margin-bottom: 20px;
+            }
+
+            h1 { font-size: 22pt; margin-bottom: 0; }
+            
+            h2 {
+                font-size: 14pt;
+                border-left: 0;
+                border-bottom: 1px solid #ccc;
+                padding-left: 0;
+                margin-top: 15px;
+                margin-bottom: 10px;
+                color: #000;
+            }
+
+            .skill-tag {
+                border: 1px solid #999;
+                background: none;
+                color: black;
+            }
+            
+            .contact-info { gap: 15px; }
+            .experience-item, section { page-break-inside: avoid; }
+        }
+        
+        /* Mobile adjustment */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .print-btn-container { position: relative; top: 0; right: 0; margin-bottom: 20px;}
+            .btn-print { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="print-btn-container">
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> Print / Save as PDF
+            </button>
+        </div>
+
+        <header>
+            <h1>Muhammad Hasan Tariq</h1>
+            <div class="subtitle">Senior Full Stack Developer & Cloud Specialist</div>
+            
+            <div class="contact-info">
+                <div><i class="fas fa-envelope"></i> hasantariqpasha@gmail.com</div>
+                <div><i class="fas fa-phone"></i> +92 303 5608410</div>
+                <div><i class="fas fa-map-marker-alt"></i> Hazro, Pakistan</div>
+            </div>
+        </header>
+
+        <section>
+            <h2><i class="fas fa-user-tie"></i> Professional Summary</h2>
+            <p>
+                Highly skilled IT professional with <strong>10 years of extensive experience</strong> in full-stack web development and cloud computing. Proven expertise in architecting scalable solutions using <strong>PHP, Python, and SQL</strong>, complemented by specialized knowledge in <strong>Microsoft Azure</strong> data solutions.
+            </p>
+            <p>
+                Having worked with numerous international companies and large-scale government projects, I possess a strong track record of delivering robust digital solutions and managing complex operational infrastructures. Certified in Azure Data Science and Python Programming.
+            </p>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-laptop-code"></i> Technical Skills</h2>
+            <div class="skills-grid">
+                <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="skill-tag"><i class="fab fa-php"></i> PHP</span>
+                <span class="skill-tag"><i class="fas fa-database"></i> SQL / MySQL</span>
+                <span class="skill-tag"><i class="fab fa-microsoft"></i> Microsoft Azure</span>
+                <span class="skill-tag"><i class="fas fa-code"></i> HTML5 / CSS3</span>
+                <span class="skill-tag"><i class="fas fa-brain"></i> Data Science (DP-100)</span>
+                <span class="skill-tag"><i class="fab fa-wordpress"></i> Web Development</span>
+                <span class="skill-tag"><i class="fas fa-server"></i> API Integration</span>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+
+            <div class="experience-item">
+                <div class="job-title">Assistant Manager IT (AM IT)</div>
+                <div class="company-date">Suthra Punjab Project (Contractor Side) | Jan 2025 – Aug 2025</div>
+                <div class="job-desc">
+                    <ul>
+                        <li><strong>Infrastructure Management:</strong> Directed the comprehensive management of all IT hardware and project portal activities, ensuring seamless connectivity and 100% operational continuity.</li>
+                        <li><strong>Fleet & Machinery Tracking:</strong> Successfully implemented and managed the Vehicle Tracking System (VTS) for the project’s heavy machinery and fleet, optimizing asset utilization and route planning.</li>
+                        <li><strong>Workforce Management:</strong> Supervised the operational workforce and field personnel, coordinating logistics, digital attendance, and reporting mechanisms.</li>
+                        <li><strong>Digital Operations:</strong> Collaborated with cross-functional teams to digitize manual workflows, enhancing project transparency and reporting efficiency.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">Senior Full Stack Developer</div>
+                <div class="company-date">Remote / International Clients | 2019 – 2024</div>
+                <div class="job-desc">
+                    <ul>
+                        <li>Developed and maintained complex web applications for international clients using PHP (Laravel/CodeIgniter) and Python (Django/Flask).</li>
+                        <li>Architected cloud-native solutions on Microsoft Azure, utilizing Azure SQL and App Services for scalability.</li>
+                        <li>Integrated third-party APIs (Payment Gateways, CRMs) and created custom RESTful APIs.</li>
+                        <li>Conducted code reviews and mentored junior developers to ensure code quality and best practices.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">Web Developer & Database Analyst</div>
+                <div class="company-date">Tech Solutions (Various) | 2015 – 2019</div>
+                <div class="job-desc">
+                    <ul>
+                        <li>Built responsive frontend interfaces using HTML, CSS, and JavaScript.</li>
+                        <li>Designed normalized database schemas and wrote complex stored procedures.</li>
+                        <li>Provided end-to-end web support from concept to deployment and maintenance.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-certificate"></i> Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fas fa-cloud"></i></div>
+                    <div class="cert-info">
+                        <h3>Microsoft Certified: Azure Data Scientist Associate</h3>
+                        <span>(DP-100) - Microsoft</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fab fa-python"></i></div>
+                    <div class="cert-info">
+                        <h3>PCAP – Certified Associate in Python Programming</h3>
+                        <span>Python Institute</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            
+            <div class="edu-item">
+                <div>
+                    <strong>Bachelor of Science in Computer Science (BSCS)</strong><br>
+                    <span style="color: #666; font-size: 0.9em;">Virtual University of Pakistan</span><br>
+                    <span style="font-size: 0.85em; font-style: italic; color: #888;">Completed extensive coursework in Core Computing, Data Structures, and Programming.</span>
+                </div>
+            </div>
+
+            <div class="edu-item" style="margin-top: 15px;">
+                <div>
+                    <strong>Intermediate (FSc) & Matriculation</strong><br>
+                    <span style="color: #666; font-size: 0.9em;">Completed with Science Subjects</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Muhammad Hasan Tariq. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
